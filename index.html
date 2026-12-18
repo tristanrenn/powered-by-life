@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Powered by Life</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="brand">
+        <div class="bolt-mark" aria-hidden="true">
+          <svg viewBox="0 0 80 80">
+            <defs>
+              <linearGradient id="bolt" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#70ff60" />
+                <stop offset=".55" stop-color="#a8ff3f" />
+                <stop offset="1" stop-color="#efff82" />
+              </linearGradient>
+            </defs>
+            <path d="M47 2 14 42h24l-6 36 36-46H43z" fill="url(#bolt)" stroke="#d8ff73" stroke-width="3" />
+          </svg>
+        </div>
+        <div>
+          <p>POWERED BY</p>
+          <h1>LIFE</h1>
+          <span>Local · Smart · Yours</span>
+        </div>
+      </header>
+
+      <aside class="left-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home">
+          <span class="nav-icon">⌂</span><span>Home<br />Life</span>
+        </button>
+        <button class="nav-item" data-view="work">
+          <span class="nav-icon">▣</span><span>Work<br />Life</span>
+        </button>
+        <button class="nav-item" data-view="school">
+          <span class="nav-icon">▰</span><span>School<br />Life</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon">⚙</span><span>Settings</span>
+        </button>
+        <button class="nav-item" data-view="help">
+          <span class="nav-icon">?</span><span>Help</span>
+        </button>
+      </aside>
+
+      <section class="scene" aria-label="AI guide">
+        <div class="water-lines" aria-hidden="true"></div>
+        <div class="character" id="character">
+          <div class="character-glow"></div>
+          <svg viewBox="0 0 420 760" role="img" aria-label="Stylized Powered by Life AI guide">
+            <defs>
+              <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffd2b1" />
+                <stop offset=".5" stop-color="#e9ad82" />
+                <stop offset="1" stop-color="#c78161" />
+              </linearGradient>
+              <linearGradient id="hair" x1="0" y1="0" x2=".8" y2="1">
+                <stop offset="0" stop-color="#f3dfbd" />
+                <stop offset=".45" stop-color="#c7a978" />
+                <stop offset="1" stop-color="#806b50" />
+              </linearGradient>
+              <linearGradient id="dress" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ff89b5" />
+                <stop offset=".5" stop-color="#ff3f91" />
+                <stop offset="1" stop-color="#a91662" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="210" cy="735" rx="148" rx2="148" ry="24" fill="#061713" opacity=".7" />
+            <circle cx="210" cy="730" r="145" fill="none" stroke="#65ff8a" stroke-width="4" opacity=".55" />
+            <path d="M136 295 C78 344 83 500 43 663 L155 676 164 432Z" fill="url(#skin)" />
+            <path d="M284 295 C342 344 337 500 377 663 L265 676 256 432Z" fill="url(#skin)" />
+            <path d="M98 335 C128 321 139 350 148 384 L132 407 C108 398 91 382 83 357Z" fill="#b97e63" />
+            <path d="M322 335 C292 321 281 350 272 384 L288 407 C312 398 329 382 337 357Z" fill="#b97e63" />
+            <path d="M164 278 C158 307 153 327 150 348 L270 348 C267 327 262 307 256 278Z" fill="url(#skin)" />
+            <path d="M105 640 C120 622 148 617 169 635 L205 699 235 699 271 635 C292 617 320 622 335 640 L322 704 98 704Z" fill="url(#skin)" />
+            <path d="M153 448 C174 433 246 433 267 448 L278 651 C248 672 172 672 142 651Z" fill="url(#skin)" />
+            <path d="M154 448 C132 486 127 568 141 656 C173 681 247 681 279 656 C293 568 288 486 266 448Z" fill="url(#dress)" />
+            <path d="M154 448 C180 466 240 466 266 448 L249 497 C222 510 198 510 171 497Z" fill="#ffd1e1" />
+            <path d="M171 497 C197 511 223 511 249 497 L279 651 C247 680 173 680 141 651Z" fill="url(#dress)" />
+            <path d="M144 521 Q210 546 276 521M143 560 Q210 585 277 560M147 601 Q210 623 273 601" fill="none" stroke="#8f174f" stroke-width="3" opacity=".45" />
+            <g fill="#ffb3cf" opacity=".9">
+              <circle cx="176" cy="530" r="6"/><circle cx="208" cy="544" r="6"/><circle cx="240" cy="527" r="6"/>
+              <circle cx="166" cy="580" r="6"/><circle cx="203" cy="593" r="6"/><circle cx="250" cy="580" r="6"/>
+              <circle cx="180" cy="630" r="6"/><circle cx="220" cy="642" r="6"/><circle cx="260" cy="625" r="6"/>
+            </g>
+            <path d="M169 295 C169 344 251 344 251 295 L244 270 176 270Z" fill="#ffcfb2" />
+            <ellipse cx="210" cy="205" rx="79" ry="98" fill="url(#skin)" />
+            <path d="M132 205 C124 112 155 62 210 59 C274 57 296 112 289 205 C270 181 260 143 247 116 C224 150 170 166 132 205Z" fill="url(#hair)" />
+            <path d="M134 188 C112 176 122 120 154 91 C130 130 143 197 164 247 C124 241 116 213 134 188Z" fill="#b8a172" />
+            <path d="M286 188 C308 176 298 120 266 91 C290 130 277 197 256 247 C296 241 304 213 286 188Z" fill="#b8a172" />
+            <path d="M154 191 Q177 178 194 195M226 195 Q243 178 266 191" fill="none" stroke="#8a5d48" stroke-width="5" stroke-linecap="round" />
+            <ellipse cx="174" cy="199" rx="6" ry="8" fill="#65a2b7"/>
+            <ellipse cx="246" cy="199" rx="6" ry="8" fill="#65a2b7"/>
+            <path d="M210 202 C205 220 205 231 218 236" fill="none" stroke="#b57c60" stroke-width="3" />
+            <path d="M185 251 Q210 267 235 251" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+            <path d="M204 270 C211 266 220 266 226 270" fill="none" stroke="#af8065" stroke-width="2"/>
+            <path d="M210 302 C203 318 217 318 210 302Z" fill="#55edb7"/>
+            <circle cx="210" cy="324" r="9" fill="none" stroke="#7fffc4" stroke-width="3"/>
+            <path d="M210 333 C220 348 231 356 242 363" fill="none" stroke="#65ff9b" stroke-width="3"/>
+            <circle cx="210" cy="450" r="18" fill="#0b1714" stroke="#77ff78" stroke-width="3"/>
+            <path d="M210 438 200 452h8l-2 12 16-16h-9z" fill="#9cff54"/>
+          </svg>
+        </div>
+
+        <article class="guide-card guide-card-left">
+          <h2 id="guide-title">Welcome back!</h2>
+          <p id="guide-message">Time to relax?<br />I’ll keep an eye on things while you enjoy the hot tub.</p>
+        </article>
+
+        <div class="status-rail">
+          <div class="status-pill"><span class="status-icon">◉</span><b>Network</b><small>Online</small></div>
+          <div class="status-pill"><span class="status-icon">ϟ</span><b>Power</b><small id="power-status">Good</small></div>
+          <div class="status-pill"><span class="status-icon">✓</span><b>Security</b><small>Active</small></div>
+        </div>
+
+        <nav class="action-rail" aria-label="Character actions">
+          <button data-action="chat"><span>♥</span><b>Chat</b></button>
+          <button data-action="scan"><span>▣</span><b>Scan</b></button>
+          <button data-action="inventory"><span>▦</span><b>Inventory</b></button>
+          <button data-action="control"><span>⌂</span><b>Control</b></button>
+        </nav>
+      </section>
+
+      <aside class="bottom-guide">
+        <div class="guide-avatar">♥</div>
+        <div>
+          <h3>Powered by Life</h3>
+          <p>AI Guide</p>
+          <blockquote id="guide-quote">Your life.<br />Your data.<br />Your control.</blockquote>
+        </div>
+      </aside>
+
+      <section class="customizer" id="customizer" aria-label="Customization">
+        <div class="panel-title">
+          <span>♀</span>
+          <h2 id="panel-title">Sundress Options</h2>
+        </div>
+        <div class="dress-grid" id="dress-grid">
+          <button class="dress-card active" data-dress="pink" data-name="Classic Floral">
+            <span class="dress-thumb dress-pink"></span><b>Classic Floral</b>
+          </button>
+          <button class="dress-card" data-dress="white" data-name="White Lace">
+            <span class="dress-thumb dress-white"></span><b>White Lace</b>
+          </button>
+          <button class="dress-card" data-dress="soft" data-name="Soft Pink">
+            <span class="dress-thumb dress-soft"></span><b>Soft Pink</b>
+          </button>
+        </div>
+        <div class="feature-box">
+          <div class="feature-preview" id="feature-preview"></div>
+          <ul>
+            <li>Lightweight</li>
+            <li>Breathable</li>
+            <li>Stylish</li>
+            <li>Changeable</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
