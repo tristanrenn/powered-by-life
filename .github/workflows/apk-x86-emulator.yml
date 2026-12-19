@@ -1,0 +1,39 @@
+name: Try x86 emulator for release APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install-and-launch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools emulator platforms;android-35 system-images;android-35;google_apis;x86_64'
+          accept-android-sdk-licenses: true
+
+      - name: Create and boot x86 emulator
+        run: |
+          echo "no" | avdmanager create avd --force --name apk-test-x86 --package "system-images;android-35;google_apis;x86_64" --device "pixel_6"
+          test -x "$ANDROID_HOME/emulator/emulator"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd apk-test-x86 -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect > emulator.log 2>&1 &
+          timeout 300s adb wait-for-device
+          timeout 600s bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = "1" ]; do sleep 5; done'
+          adb shell getprop ro.dalvik.vm.native.bridge
+
+      - name: Download and launch release APK
+        run: |
+          curl --fail --location --retry 3 "https://github.com/tristanrenn/powered-by-life/releases/download/Apk/powered-by-life-v0.1.94-arm64.apk" --output app.apk
+          adb install app.apk
+          adb shell monkey -p com.poweredbylife.app 1
+          sleep 20
+          adb shell pidof com.poweredbylife.app
+
+      - name: Show emulator logs on failure
+        if: failure()
+        run: cat emulator.log || true
