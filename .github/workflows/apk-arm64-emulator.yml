@@ -23,7 +23,8 @@ jobs:
       - name: Create and boot emulator
         run: |
           echo "no" | avdmanager create avd --force --name apk-test --package "system-images;android-35;google_apis;arm64-v8a" --device "pixel_6"
-          nohup emulator -avd apk-test -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -accel off > emulator.log 2>&1 &
+          test -x "$ANDROID_HOME/emulator/emulator"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd apk-test -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -accel off > emulator.log 2>&1 &
           timeout 900s adb wait-for-device
           timeout 900s bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = "1" ]; do sleep 5; done'
 
