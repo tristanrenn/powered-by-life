@@ -256,6 +256,27 @@ body::before {
 .feature-box ul { margin: 0; padding: 8px 5px 0; list-style: none; font-size: 11px; line-height: 2; }
 .feature-box li::before { content: "✓"; display: inline-grid; place-items: center; width: 16px; height: 16px; margin-right: 6px; color: #08220d; border-radius: 50%; background: #79ff91; font-weight: 900; }
 
+.welcome-dialog {
+  width: min(520px, calc(100vw - 32px));
+  margin: auto;
+  padding: 28px;
+  color: #f5fff7;
+  border: 1px solid rgba(156, 255, 176, .72);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(10, 34, 33, .98), rgba(7, 18, 24, .98));
+  box-shadow: 0 18px 70px rgba(0, 0, 0, .55), 0 0 30px rgba(92, 255, 151, .16);
+}
+.welcome-dialog::backdrop { background: rgba(2, 8, 10, .78); backdrop-filter: blur(7px); }
+.welcome-kicker { margin: 0 0 10px; color: var(--lime); font-size: 11px; font-weight: 800; letter-spacing: 1.2px; }
+.welcome-dialog h2 { margin: 0 0 10px; font-size: 28px; }
+.welcome-dialog #welcome-message { min-height: 66px; margin: 0; color: #e0f6e5; font-size: 16px; line-height: 1.5; }
+.welcome-progress { margin: 18px 0 10px; color: #b6d6c3; font-size: 12px; }
+.welcome-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.welcome-actions button { min-height: 42px; padding: 0 16px; border-radius: 8px; cursor: pointer; }
+.welcome-skip { color: #e0f6e5; border: 1px solid rgba(149, 255, 159, .3); background: transparent; }
+.welcome-next { color: #07130d; border: 1px solid #c7ff3c; background: linear-gradient(100deg, #91ff8c, #c7ff3c); font-weight: 800; }
+.welcome-actions button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+
 @media (max-width: 1050px) {
   .status-rail { display: none; }
   .action-rail { right: 10px; }
@@ -280,4 +301,7 @@ body::before {
   .action-rail button b { display: none; }
   .bottom-guide { display: none; }
   .customizer { top: 110px; right: 8px; width: 280px; }
+  .welcome-dialog { padding: 22px; }
+  .welcome-dialog h2 { font-size: 23px; }
+  .welcome-dialog #welcome-message { font-size: 14px; }
 }

@@ -122,6 +122,17 @@
           <button data-action="inventory"><span>▦</span><b>Inventory</b></button>
           <button data-action="control"><span>⌂</span><b>Control</b></button>
         </nav>
+
+        <dialog class="welcome-dialog" id="welcome-dialog" aria-labelledby="welcome-title" aria-describedby="welcome-message">
+          <p class="welcome-kicker">THE STRIP CLUB'S PRINCESS · YOUR GUIDE</p>
+          <h2 id="welcome-title">Welcome, darling.</h2>
+          <p id="welcome-message">I’m Princess, your guide from the strip club to a space that’s truly yours. I’ll help you find your way around at your own pace.</p>
+          <p class="welcome-progress" id="welcome-progress" aria-live="polite">Step 1 of 3</p>
+          <div class="welcome-actions">
+            <button class="welcome-skip" id="welcome-skip" type="button">Explore on my own</button>
+            <button class="welcome-next" id="welcome-next" type="button">Next</button>
+          </div>
+        </dialog>
       </section>
 
       <aside class="bottom-guide">
