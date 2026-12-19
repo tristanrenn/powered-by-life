@@ -26,6 +26,9 @@ jobs:
       - name: Create and boot emulator
         run: |
           set -euo pipefail
+          export ANDROID_AVD_HOME="${ANDROID_AVD_HOME:-${XDG_CONFIG_HOME:-$HOME/.config}/.android/avd}"
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'Using ANDROID_AVD_HOME=%s\n' "$ANDROID_AVD_HOME"
           avd_name="apk-test-${EMULATOR_ABI}"
           system_image="system-images;android-35;google_apis;${EMULATOR_ABI}"
           printf 'no\n' | avdmanager create avd --force --name "$avd_name" --package "$system_image" --device "pixel_6"
