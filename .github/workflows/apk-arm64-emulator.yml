@@ -1,9 +1,6 @@
-name: Test release APK on ARM64 emulator
+name: Test release APK in parallel emulators
 
 on:
-  push:
-    branches:
-      - copilot/apk-emulator-test-20261219
   workflow_dispatch:
 
 permissions:
@@ -13,20 +10,29 @@ jobs:
   install-and-launch:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        abi: [arm64-v8a, x86_64]
+    env:
+      EMULATOR_ABI: ${{ matrix.abi }}
     steps:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: 'platform-tools emulator platforms;android-35 system-images;android-35;google_apis;arm64-v8a'
+          packages: 'platform-tools emulator platforms;android-35 system-images;android-35;google_apis;${{ matrix.abi }}'
           accept-android-sdk-licenses: true
 
       - name: Create and boot emulator
         run: |
-          echo "no" | avdmanager create avd --force --name apk-test --package "system-images;android-35;google_apis;arm64-v8a" --device "pixel_6"
+          echo "no" | avdmanager create avd --force --name "apk-test-${EMULATOR_ABI}" --package "system-images;android-35;google_apis;${EMULATOR_ABI}" --device "pixel_6"
           test -x "$ANDROID_HOME/emulator/emulator"
-          nohup "$ANDROID_HOME/emulator/emulator" -avd apk-test -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -accel off > emulator.log 2>&1 &
+          emulator_args=(-avd "apk-test-${EMULATOR_ABI}" -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect)
+          if [ "$EMULATOR_ABI" = "arm64-v8a" ]; then emulator_args+=(-accel off); fi
+          nohup "$ANDROID_HOME/emulator/emulator" "${emulator_args[@]}" > emulator.log 2>&1 &
           timeout 900s adb wait-for-device
           timeout 900s bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = "1" ]; do sleep 5; done'
+          adb shell getprop ro.dalvik.vm.native.bridge
 
       - name: Download and install release APK
         run: |
