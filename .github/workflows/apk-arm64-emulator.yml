@@ -17,7 +17,7 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: 'platform-tools,emulator,platforms;android-35,system-images;android-35;google_apis;arm64-v8a'
+          packages: 'platform-tools emulator platforms;android-35 system-images;android-35;google_apis;arm64-v8a'
           accept-android-sdk-licenses: true
 
       - name: Create and boot emulator
