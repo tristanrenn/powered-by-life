@@ -1,0 +1,40 @@
+name: Test release APK on ARM64 emulator
+
+on:
+  push:
+    branches:
+      - copilot/apk-emulator-test-20261219
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install-and-launch:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install emulator and ARM64 system image
+        run: sdkmanager --install "platform-tools" "platforms;android-35" "emulator" "system-images;android-35;google_apis;arm64-v8a"
+
+      - name: Create and boot emulator
+        run: |
+          echo "no" | avdmanager create avd --force --name apk-test --package "system-images;android-35;google_apis;arm64-v8a" --device "pixel_6"
+          nohup emulator -avd apk-test -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect > emulator.log 2>&1 &
+          adb wait-for-device
+          timeout 300s bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = "1" ]; do sleep 5; done'
+
+      - name: Download and install release APK
+        run: |
+          curl --fail --location --retry 3 "https://github.com/tristanrenn/powered-by-life/releases/download/Apk/powered-by-life-v0.1.94-arm64.apk" --output app.apk
+          adb install app.apk
+          adb shell monkey -p com.poweredbylife.app 1
+          sleep 20
+          adb shell pidof com.poweredbylife.app
+
+      - name: Show emulator logs on failure
+        if: failure()
+        run: cat emulator.log || true
