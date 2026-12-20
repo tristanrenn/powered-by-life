@@ -1,0 +1,59 @@
+name: Test release APK on ARM64 emulator
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install-and-launch:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    env:
+      EMULATOR_ABI: arm64-v8a
+    steps:
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools emulator platforms;android-35 system-images;android-35;google_apis;arm64-v8a'
+          accept-android-sdk-licenses: true
+
+      - name: Create and boot emulator
+        run: |
+          set -euo pipefail
+          export ANDROID_AVD_HOME="${ANDROID_AVD_HOME:-${XDG_CONFIG_HOME:-$HOME/.config}/.android/avd}"
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'Using ANDROID_AVD_HOME=%s\n' "$ANDROID_AVD_HOME"
+          avd_name="apk-test-${EMULATOR_ABI}"
+          system_image="system-images;android-35;google_apis;${EMULATOR_ABI}"
+          printf 'no\n' | avdmanager create avd --force --name "$avd_name" --package "$system_image" --device "pixel_6"
+          avdmanager list avd
+          "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx "$avd_name"
+          test -x "$ANDROID_HOME/emulator/emulator"
+          emulator_args=(-avd "$avd_name" -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect)
+          nohup "$ANDROID_HOME/emulator/emulator" "${emulator_args[@]}" > emulator.log 2>&1 &
+          timeout 600s adb wait-for-device
+          timeout 600s bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = "1" ]; do sleep 5; done'
+          adb shell getprop ro.dalvik.vm.native.bridge
+
+      - name: Download and install release APK
+        run: |
+          curl --fail --location --retry 3 "https://github.com/tristanrenn/powered-by-life/releases/download/Apk/powered-by-life-v0.1.94-arm64.apk" --output app.apk
+          adb install app.apk
+          for launch in 1 2; do
+            if [ "$launch" -eq 2 ]; then
+              adb shell am force-stop com.poweredbylife.app
+              sleep 2
+            fi
+            printf 'Starting app launch %s\n' "$launch"
+            adb shell monkey -p com.poweredbylife.app 1
+            sleep 180
+            adb shell pidof com.poweredbylife.app
+            adb shell top -b -n 1 | head -15
+            ps -eo pid,pcpu,pmem,etime,comm | grep -E '[e]mulator|[q]emu-system' || true
+          done
+
+      - name: Show emulator logs on failure
+        if: failure()
+        run: cat emulator.log || true
